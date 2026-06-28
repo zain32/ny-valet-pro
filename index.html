@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NY Valet Pro — Premium NYC Valet Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <nav class="nav">
+        <a class="brand" href="#">
+          <span class="tag">VP</span>
+          <span class="name">NY <b>Valet</b> Pro</span>
+        </a>
+        <div class="nav-links" id="navLinks">
+          <a class="link" href="#how">How it works</a>
+          <a class="link" href="#proof">Track record</a>
+          <a class="link" href="#reviews">Clients</a>
+          <button class="btn btn-brass" onclick="document.getElementById('quote').scrollIntoView({behavior:'smooth'})">Get a quote</button>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow mono">New York City <span class="dot">&middot;</span> Licensed, Bonded &amp; Insured</p>
+          <h1 class="headline rise">
+            <span><i>Keys in.</i></span>
+            <span><i>Cars out.</i></span>
+            <span><i class="accent">Nobody waits.</i></span>
+          </h1>
+          <p class="subhead fade-up">
+            Premium valet for the venues, hotels, and events where the entrance sets the tone.
+            Your guests are handled curbside to keys — fast, fully insured, and on brand.
+          </p>
+          <div class="cta-row fade-up">
+            <button class="btn btn-brass btn-lg" onclick="document.getElementById('quote').scrollIntoView({behavior:'smooth'})">Get a quote</button>
+            <a class="btn btn-ghost" href="#how">See how a night runs &rarr;</a>
+          </div>
+          <div class="proofline fade-up mono">
+            <span class="pulse"></span>
+            Average car returned in under 4 minutes
+          </div>
+        </div>
+
+        <div class="ticket-stage">
+          <div class="ticket">
+            <div class="ticket-top">
+              <span class="lbl">Valet Claim<br/>NY Valet Pro &middot; NYC</span>
+              <span class="keytag">0500</span>
+            </div>
+            <div class="ticket-no">No. 0500</div>
+            <div class="ticket-sub">The Plaza &middot; 7:42 PM</div>
+            <div class="ticket-stamp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Returned &middot; 3:12
+            </div>
+            <div class="ticket-foot">
+              <span>Bonded</span><span>Insured</span><span>Photo-logged</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MARQUEE -->
+  <div class="strip" aria-hidden="true">
+    <div class="strip-inner">
+      <span>Hotels</span><span class="sep">&middot;</span><span>Galas &amp; benefits</span><span class="sep">&middot;</span>
+      <span>Rooftop venues</span><span class="sep">&middot;</span><span>Weddings</span><span class="sep">&middot;</span>
+      <span>Restaurant groups</span><span class="sep">&middot;</span><span>Film &amp; press events</span><span class="sep">&middot;</span>
+      <span>Hotels</span><span class="sep">&middot;</span><span>Galas &amp; benefits</span><span class="sep">&middot;</span>
+      <span>Rooftop venues</span><span class="sep">&middot;</span><span>Weddings</span><span class="sep">&middot;</span>
+      <span>Restaurant groups</span><span class="sep">&middot;</span><span>Film &amp; press events</span><span class="sep">&middot;</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="mono">What we cover</p>
+        <h2>Every occasion, handled.</h2>
+      </div>
+      <div class="services-grid">
+        <div class="svc-card">
+          <div class="svc-num mono">01</div>
+          <h3>Weddings</h3>
+          <p>Seamless arrivals coordinated with your planner, luxury vehicle handling, and custom ticketing — so your most important day is flawless from the curb.</p>
+        </div>
+        <div class="svc-card svc-card--featured">
+          <div class="svc-badge mono">Most Popular</div>
+          <div class="svc-num mono">02</div>
+          <h3>Private Events</h3>
+          <p>From milestone birthdays to fundraiser galas, we scale the team to the night. VIP handling, real-time tracking, multi-location support.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-num mono">03</div>
+          <h3>Corporate</h3>
+          <p>Impress executives from the moment they arrive. Branded uniforms available. Ideal for conferences, summits, and client entertainment nights.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-num mono">04</div>
+          <h3>Restaurant Valet</h3>
+          <p>Nightly and weekly contracts. High-volume handling with GPS key tracking. Diners notice the difference — and come back because of it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="steps" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="mono">From curb to keys</p>
+        <h2>How a night runs.</h2>
+      </div>
+      <div class="step-grid">
+        <div class="step">
+          <span class="num mono">01 / Curbside</span>
+          <h3>Guests pull up</h3>
+          <p>A uniformed attendant opens the door, hands over a numbered claim, and the car's gone in seconds. No huddle at the entrance, no awkward wait.</p>
+        </div>
+        <div class="step">
+          <span class="num mono">02 / Logged</span>
+          <h3>Parked &amp; protected</h3>
+          <p>Every vehicle is photographed, time-stamped, and parked by a licensed, insured driver. You get a live count of cars in and out all night.</p>
+        </div>
+        <div class="step">
+          <span class="num mono">03 / Recall</span>
+          <h3>One text, it's waiting</h3>
+          <p>Guests text their claim number on the way down. The car's at the curb before they reach it — most in under four minutes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" id="proof">
+    <div class="wrap">
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="big">&lt;&nbsp;4 min</div>
+          <p class="cap mono">Avg car return</p>
+        </div>
+        <div class="stat">
+          <div class="big">$2M</div>
+          <p class="cap mono">Garage coverage / site</p>
+        </div>
+        <div class="stat">
+          <div class="big">600+</div>
+          <p class="cap mono">Nights run a year</p>
+        </div>
+        <div class="stat">
+          <div class="big">Zero</div>
+          <p class="cap mono">Claims in 3 years</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="mono">What clients say</p>
+        <h2>Heard from the people who were there.</h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-quote">"NY Valet Pro made our wedding day absolutely perfect. Every guest was impressed by how smooth and professional the whole process was."</p>
+          <div class="review-author">
+            <span class="review-avatar">SR</span>
+            <div>
+              <p class="review-name">Sofia &amp; Marco Rivera</p>
+              <p class="review-role mono">Wedding &middot; The Plaza, NYC</p>
+            </div>
+          </div>
+        </div>
+        <div class="review-card review-card--feature">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-quote">"We've used NY Valet Pro for our annual corporate gala three years running. Punctual, professional, and our executives always feel like VIPs."</p>
+          <div class="review-author">
+            <span class="review-avatar">JK</span>
+            <div>
+              <p class="review-name">James Keller</p>
+              <p class="review-role mono">VP Operations &middot; Meridian Capital</p>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-quote">"Since we started using NY Valet Pro on weekends, reservation bookings have gone up noticeably. Diners love the experience the moment they pull up."</p>
+          <div class="review-author">
+            <span class="review-avatar">AL</span>
+            <div>
+              <p class="review-name">Anthony Lombardi</p>
+              <p class="review-role mono">Owner &middot; Cosi Restaurant Group</p>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-quote">"The team handled 200+ cars without a single issue. Dressed sharp, on time, cool under pressure. Will absolutely use again."</p>
+          <div class="review-author">
+            <span class="review-avatar">RC</span>
+            <div>
+              <p class="review-name">Rachel Chen</p>
+              <p class="review-role mono">Director &middot; Hope Foundation Gala</p>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-quote">"I hired them for my mother's 70th birthday and they exceeded every expectation. Friendly, fast, incredibly well-organized."</p>
+          <div class="review-author">
+            <span class="review-avatar">DP</span>
+            <div>
+              <p class="review-name">Diana Patel</p>
+              <p class="review-role mono">Private Event &middot; Westchester NY</p>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-quote">"Reliable, professional, easy to work with. NY Valet Pro is now a permanent part of our vendor list."</p>
+          <div class="review-author">
+            <span class="review-avatar">TM</span>
+            <div>
+              <p class="review-name">Tanya Monroe</p>
+              <p class="review-role mono">Lead Planner &middot; Monroe Events Co.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE FORM -->
+  <section class="quote-sec" id="quote">
+    <div class="wrap">
+      <div class="quote-grid">
+        <div class="quote-info">
+          <p class="mono" style="color:#9a7322;margin-bottom:14px;">Get started</p>
+          <h2>Tell us about your <em>next night.</em></h2>
+          <p class="quote-desc">Get a per-event quote and a staffing plan within one business day.</p>
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="contact-icon">&#128222;</span>
+              <div>
+                <p class="contact-label mono">Call us</p>
+                <p class="contact-val">(212) 555-0198</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">&#128140;</span>
+              <div>
+                <p class="contact-label mono">Email us</p>
+                <p class="contact-val">info@nyvaletpro.com</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">&#128205;</span>
+              <div>
+                <p class="contact-label mono">Service area</p>
+                <p class="contact-val">NYC &middot; Long Island &middot; Westchester &middot; NJ</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="quote-form-wrap">
+          <form id="quoteForm">
+            <div class="form-row form-row--2">
+              <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" placeholder="John" required />
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" placeholder="Smith" required />
+              </div>
+            </div>
+            <div class="form-row form-row--2">
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="john@example.com" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" placeholder="(212) 555-0000" />
+              </div>
+            </div>
+            <div class="form-row form-row--2">
+              <div class="form-group">
+                <label for="eventType">Event Type</label>
+                <select id="eventType" required>
+                  <option value="" disabled selected>Select service</option>
+                  <option>Wedding</option>
+                  <option>Private Event</option>
+                  <option>Corporate</option>
+                  <option>Restaurant Valet</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="eventDate">Event Date</label>
+                <input type="date" id="eventDate" required />
+              </div>
+            </div>
+            <div class="form-row form-row--2">
+              <div class="form-group">
+                <label for="guests">Expected Guests</label>
+                <select id="guests">
+                  <option value="" disabled selected>Guest count</option>
+                  <option>Under 50</option>
+                  <option>50 – 100</option>
+                  <option>100 – 200</option>
+                  <option>200 – 500</option>
+                  <option>500+</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="location">Venue / Location</label>
+                <input type="text" id="location" placeholder="Venue name or address" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="message">Additional Details</label>
+              <textarea id="message" rows="4" placeholder="Special requirements, questions, or anything else..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-brass btn-lg btn-full">Send Quote Request</button>
+            <p class="form-note mono">We respond within one business day &middot; No obligation</p>
+          </form>
+          <div class="quote-success" id="quoteSuccess" style="display:none;">
+            <div class="success-check">&#10003;</div>
+            <h3>Request received.</h3>
+            <p>We'll be in touch within one business day with your custom quote.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-row">
+        <a class="brand" href="#">
+          <span class="tag">VP</span>
+          <span class="name">NY <b>Valet</b> Pro</span>
+        </a>
+        <p class="mono foot-note">Serving Manhattan, Brooklyn &amp; the tri-state &middot; Est. 2013</p>
+        <p class="mono foot-note">&copy; 2026 NY Valet Pro</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
