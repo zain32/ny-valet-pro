@@ -3,369 +3,883 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>NY Valet Pro — Premium NYC Valet Service</title>
+<title>NY Valet Pro — Luxury Valet &amp; Parking, New York</title>
+<meta name="description" content="Discreet, impeccably presented valet and parking for hotels, catering halls, country clubs, offices, dealerships, health care and private events across New York." />
+<meta name="theme-color" content="#0c0b09" />
+<link rel="icon" href="images/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+
+<!-- Open Graph / link previews. TODO: replace nyvaletpro.com with the live domain if different. -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="NY Valet Pro" />
+<meta property="og:title" content="NY Valet Pro — Keys in. Cars out. Nobody waits." />
+<meta property="og:description" content="Luxury valet and parking for New York's hotels, venues, clubs and private events." />
+<meta property="og:url" content="https://nyvaletpro.com/" />
+<link rel="canonical" href="https://nyvaletpro.com/" />
+<meta property="og:image" content="https://nyvaletpro.com/images/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preload" as="image" href="images/hero-1200.webp" type="image/webp" media="(max-width: 900px)" />
+<link rel="preload" as="image" href="images/hero-2400.webp" type="image/webp" media="(min-width: 901px)" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --black: #0c0b09;
+    --char: #151310;
+    --char-2: #1e1b17;
+    --gold: #c6a467;
+    --gold-light: #e2c98f;
+    --gold-deep: #76592a;
+    --ivory: #f4efe6;
+    --champagne: #f7e7ce;
+    --ink: #17150f;
+    --muted: rgba(244, 239, 230, 0.76);
+    --label: rgba(244, 239, 230, 0.82);
+    --line: rgba(198, 164, 103, 0.28);
+    --line-soft: rgba(244, 239, 230, 0.12);
+
+    --f-display: "Cormorant Garamond", Georgia, serif;
+    --f-body: "Montserrat", system-ui, sans-serif;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--f-body);
+    font-weight: 400;
+    font-size: 16px;
+    background: var(--black);
+    color: var(--ivory);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Labels: small caps text, muted ivory (gold is reserved for eyebrows, CTAs and one accent per section) */
+  .label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--label); }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 14px;
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .eyebrow::before { content: ""; width: 38px; height: 1px; background: currentColor; }
+  .eyebrow.center::after { content: ""; width: 38px; height: 1px; background: currentColor; }
+
+  h1, h2, h3 { font-family: var(--f-display); font-weight: 400; line-height: 1.1; }
+  h2 { font-size: clamp(2.3rem, 4.4vw, 3.6rem); margin-top: 18px; }
+  h2 em, h1 em { font-style: italic; color: var(--gold-light); }
+  .lead { color: var(--muted); font-size: 1.05rem; max-width: 580px; }
+
+  /* Placeholder marker for details that still need real information (see SITE settings at the bottom) */
+  .ph { outline: 1px dashed rgba(226, 201, 143, .8); outline-offset: 3px; background: rgba(198,164,103,.12); color: var(--gold-light) !important; }
+  .dev-note {
+    position: fixed; left: 16px; bottom: 16px; z-index: 60; max-width: 320px;
+    background: #1d1a14; color: var(--gold-light); border: 1px dashed var(--gold);
+    font-size: 0.78rem; line-height: 1.5; padding: 12px 16px;
+  }
+  .dev-note b { color: var(--ivory); }
+  .dev-note button { background: none; border: 0; color: var(--muted); cursor: pointer; float: right; margin-left: 10px; font-size: 1rem; line-height: 1; }
+
+  /* ---------- BUTTONS ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 18px 34px;
+    font-family: var(--f-body); font-size: 0.74rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    border: 1px solid var(--gold); cursor: pointer;
+    transition: background .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease);
+  }
+  .btn-gold { background: var(--gold); color: var(--black); }
+  .btn-gold:hover { background: var(--gold-light); border-color: var(--gold-light); }
+  .btn-outline { background: transparent; color: var(--ivory); border-color: rgba(244,239,230,.45); }
+  .btn-outline:hover { border-color: var(--ivory); }
+  .btn-sm { padding: 13px 22px; font-size: 0.7rem; }
+  .btn-full { width: 100%; }
+  .text-link {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 0.74rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ivory); padding: 18px 4px; border-bottom: 1px solid transparent; transition: border-color .3s;
+  }
+  .text-link:hover { border-color: var(--ivory); }
+
+  /* ---------- TOP BAR ---------- */
+  .topbar { position: relative; z-index: 30; background: var(--black); border-bottom: 1px solid var(--line-soft); font-size: 0.74rem; letter-spacing: 0.08em; color: var(--muted); }
+  .topbar .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 42px; gap: 20px; }
+  .topbar .group { display: flex; gap: 28px; align-items: center; }
+  .topbar a:hover { color: var(--ivory); }
+
+  /* ---------- NAV ---------- */
+  .hero-wrap { position: relative; }
+  .nav { position: absolute; left: 0; right: 0; top: 0; z-index: 25; }
+  .nav.fixed { position: fixed; }
+  /* The blurred bar lives on a pseudo-element so the full-screen mobile menu is not trapped inside the bar */
+  .nav::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: rgba(12,11,9,.94); border-bottom: 1px solid var(--line-soft);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    opacity: 0; transition: opacity .4s var(--ease);
+  }
+  .nav.solid::before { opacity: 1; }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 92px; }
+
+  /* Wordmark */
+  /* Logo: key mark + wordmark side by side in the nav; full stacked logo in the footer */
+  .brand { display: inline-flex; align-items: center; gap: 14px; }
+  .brand .mark { height: 44px; width: auto; }
+  .brand .word { height: 17px; width: auto; }
+  .brand-full img { width: 220px; height: auto; }
+
+  .nav-links { display: flex; align-items: center; gap: 36px; }
+  .nav-links a.link { font-size: 0.74rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; position: relative; padding: 6px 0; }
+  .nav-links a.link::after { content: ""; position: absolute; left: 0; bottom: 0; height: 1px; width: 100%; background: var(--ivory); transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease); }
+  .nav-links a.link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  .nav-toggle { display: none; background: none; border: 0; cursor: pointer; width: 44px; height: 44px; position: relative; z-index: 40; }
+  .nav-toggle span { position: absolute; left: 7px; width: 30px; height: 1px; background: var(--ivory); transition: .35s var(--ease); }
+  .nav-toggle span:nth-child(1) { top: 14px; } .nav-toggle span:nth-child(2) { top: 22px; } .nav-toggle span:nth-child(3) { top: 30px; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { top: 22px; transform: rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { top: 22px; transform: rotate(-45deg); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative; min-height: 100vh; min-height: 100svh;
+    display: flex; align-items: center;
+    background: var(--black) url("images/hero-2400.webp") 100% 25% / cover no-repeat;
+    overflow: hidden;
+  }
+  @media (max-width: 900px) {
+    .hero { background-image: url("images/hero-1200.webp"); background-position: 62% 50%; }
+    /* Narrow screens put the text over the photo: use an even, stronger overlay */
+    .hero::before { background: linear-gradient(180deg, rgba(12,11,9,.45) 0%, rgba(12,11,9,.7) 38%, rgba(12,11,9,.72) 72%, rgba(12,11,9,1) 100%) !important; }
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(12,11,9,.95) 0%, rgba(12,11,9,.86) 34%, rgba(12,11,9,.4) 56%, rgba(12,11,9,.1) 100%),
+      linear-gradient(180deg, rgba(12,11,9,.6) 0%, rgba(12,11,9,0) 24%),
+      linear-gradient(0deg, rgba(12,11,9,1) 0%, rgba(12,11,9,0) 30%);
+  }
+  .hero .wrap { position: relative; padding-top: 130px; padding-bottom: 130px; }
+  .hero h1 { font-size: clamp(3rem, 6vw, 5.6rem); line-height: 1.02; margin: 28px 0 30px; letter-spacing: -0.01em; }
+  .hero h1 span { display: block; overflow: hidden; padding-bottom: .06em; }
+  .hero h1 span i { display: block; font-style: normal; animation: rise 1.1s var(--ease) both; }
+  .hero h1 span:nth-child(2) i { animation-delay: .14s; }
+  .hero h1 span:nth-child(3) i { animation-delay: .28s; font-style: italic; color: var(--gold-light); }
+  @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+  .hero .lead { font-size: 1.1rem; margin-bottom: 44px; }
+  .cta-row { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+  .fade-up { animation: fadeUp 1.2s var(--ease) .5s both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .hero-area { position: absolute; right: 32px; bottom: 52px; font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .scroll-cue { position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%); width: 1px; height: 60px; background: var(--line-soft); overflow: hidden; }
+  .scroll-cue::after { content: ""; position: absolute; left: 0; top: -60px; width: 1px; height: 60px; background: var(--ivory); animation: drip 2.4s var(--ease) infinite; }
+  @keyframes drip { to { top: 60px; } }
+
+  /* ---------- SECTIONS ---------- */
+  section { position: relative; }
+  .pad { padding: 140px 0; }
+  .sec-head { margin-bottom: 70px; }
+  .sec-head.center { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .sec-head.center .lead { margin: 22px auto 0; }
+
+  /* ---------- SERVICES ---------- */
+  .svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .svc { position: relative; overflow: hidden; aspect-ratio: 4/5; display: block; background: var(--char-2); }
+  .svc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease), filter .8s var(--ease); filter: saturate(.75) brightness(.85); }
+  .svc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(12,11,9,.96) 0%, rgba(12,11,9,.4) 52%, rgba(12,11,9,.1) 100%); }
+  .svc .frame { position: absolute; inset: 16px; border: 1px solid rgba(244,239,230,0); z-index: 2; transition: border-color .6s var(--ease), inset .6s var(--ease); pointer-events: none; }
+  .svc .body { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 28px; z-index: 3; }
+  .svc .num { font-family: var(--f-display); font-style: italic; color: var(--muted); font-size: 1.15rem; }
+  .svc h3 { font-size: 1.8rem; margin: 6px 0 0; }
+  .svc p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .7s var(--ease), opacity .6s var(--ease), margin .6s var(--ease); }
+  .svc:hover img, .svc:focus-visible img { transform: scale(1.07); filter: saturate(1) brightness(.7); }
+  .svc:hover .frame, .svc:focus-visible .frame { border-color: rgba(244,239,230,.4); inset: 22px; }
+  .svc:hover p, .svc:focus-visible p { max-height: 180px; opacity: 1; margin-top: 12px; }
+  /* Touch screens have no hover: always show the descriptions */
+  @media (hover: none) {
+    .svc p { max-height: none; opacity: 1; margin-top: 12px; }
+    .svc img { filter: saturate(.85) brightness(.7); }
+  }
+
+  /* ---------- PACKAGES ---------- */
+  /* Packages sit on champagne: the page's light section. Cards stay dark. */
+  .packages { background: var(--champagne); color: var(--ink); }
+  .packages .sec-head .eyebrow { color: var(--gold-deep); }
+  .packages .sec-head h2 em { color: var(--gold-deep); }
+  .packages .sec-head .lead, .packages .pkg-note { color: rgba(23,21,15,.78); }
+  .packages .pkg-note a { color: var(--ink); border-bottom-color: rgba(118,89,42,.5); }
+  .packages .pkg-note a:hover { border-color: var(--ink); }
+  .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+  .pkg { color: var(--ivory); background: var(--black); border: 1px solid var(--line-soft); display: flex; flex-direction: column; position: relative; transition: border-color .5s var(--ease); }
+  .pkg:hover { border-color: rgba(244,239,230,.28); }
+  .pkg.featured { border-color: var(--line); }
+  .pkg.selected { border-color: var(--gold); }
+  .pkg .tag { position: absolute; top: 18px; right: 18px; z-index: 2; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--black); background: var(--gold); padding: 7px 11px; }
+  /* Uniform photos are portrait: a tall frame anchored near the top keeps head to waist in view */
+  .pkg .shot { margin: 0; position: relative; height: 420px; overflow: hidden; background: var(--char-2); }
+  .pkg .shot img { width: 100%; height: 100%; object-fit: cover; object-position: center 6%; filter: saturate(.92) brightness(.9); transition: transform 1.2s var(--ease); }
+  .pkg:hover .shot img { transform: scale(1.04); }
+  .pkg .setup { position: relative; margin: 0 0 22px; aspect-ratio: 3 / 2; overflow: hidden; border: 1px solid rgba(198,164,103,.22); background: #e4e3e1; }
+  .pkg .setup img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.94) saturate(.95); }
+  .pkg .setup figcaption { position: absolute; left: 0; bottom: 0; padding: 6px 12px; background: rgba(12,11,9,.82); color: var(--gold-light); }
+  .pkg .inner { padding: 38px 36px 36px; display: flex; flex-direction: column; flex: 1; }
+  .pkg h3 { font-size: 2.3rem; margin-bottom: 10px; }
+  .pkg .blurb { color: var(--muted); font-size: 0.98rem; margin-bottom: 26px; }
+  /* Side by side, keep the setup photos level whatever the blurb length */
+  @media (min-width: 1025px) { .pkg .blurb { min-height: 3lh; } }
+  .pkg dl { border-top: 1px solid var(--line-soft); margin-bottom: 32px; flex: 1; }
+  .pkg dl div { display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line-soft); }
+  .pkg dt { padding-top: 3px; }
+  .pkg dd { font-size: 0.95rem; color: var(--ivory); line-height: 1.55; }
+  .pkg .btn { width: 100%; }
+  .pkg.selected .btn { background: var(--gold); color: var(--black); border-color: var(--gold); }
+  .pkg-note { margin-top: 44px; text-align: center; color: var(--muted); font-size: 0.98rem; }
+  .pkg-note a { color: var(--ivory); border-bottom: 1px solid var(--line); }
+  .pkg-note a:hover { border-color: var(--ivory); }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .reviews { background: var(--black); }
+  .quote-stage { position: relative; max-width: 960px; margin: 0 auto; text-align: center; min-height: 330px; }
+  .quote-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .9s var(--ease), visibility .9s; }
+  .quote-slide.active { position: relative; opacity: 1; visibility: visible; }
+  .quote-slide blockquote { font-family: var(--f-display); font-style: italic; font-size: clamp(1.8rem, 3.4vw, 2.9rem); line-height: 1.3; color: var(--ivory); }
+  .quote-slide blockquote::before { content: "\201C"; display: block; font-style: normal; font-size: 5rem; line-height: .7; color: var(--gold); margin-bottom: 18px; }
+  .quote-slide figcaption { margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .quote-slide figcaption .who { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+  .quote-slide figcaption .where { font-size: 0.95rem; color: var(--muted); }
+  .quote-dots { display: flex; justify-content: center; gap: 14px; margin-top: 54px; }
+  .quote-dots button { width: 38px; height: 22px; background: none; border: 0; cursor: pointer; position: relative; }
+  .quote-dots button::after { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: var(--line-soft); transition: background .4s; }
+  .quote-dots button[aria-selected="true"]::after { background: var(--gold); }
+  .sample-tag { display: inline-block; margin-top: 14px; font-size: 0.7rem; padding: 4px 8px; }
+
+  /* ---------- CONSULTATION ---------- */
+  .consult { background: var(--char); border-top: 1px solid var(--line-soft); }
+  .quote-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 90px; align-items: start; }
+  .contact-list { margin-top: 48px; border-top: 1px solid var(--line-soft); }
+  .contact-item { display: flex; gap: 22px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line-soft); }
+  .contact-item svg { width: 22px; height: 22px; color: var(--muted); flex-shrink: 0; }
+  .contact-item .label { display: block; margin-bottom: 4px; }
+  .contact-item .val { font-family: var(--f-display); font-size: 1.45rem; }
+
+  .form-card { background: var(--black); border: 1px solid var(--line-soft); padding: 56px 52px; position: relative; }
+  .form-card h3 { font-size: 2rem; margin-bottom: 34px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .form-group { display: flex; flex-direction: column; margin-bottom: 26px; }
+  .form-group label { margin-bottom: 8px; }
+  .form-group input, .form-group select, .form-group textarea {
+    font-family: var(--f-body); font-weight: 400; font-size: 1rem; color: var(--ivory);
+    background: transparent; border: 0; border-bottom: 1px solid rgba(244,239,230,.28);
+    padding: 10px 0; min-height: 44px; outline: none; border-radius: 0; transition: border-color .3s;
+    -webkit-appearance: none; appearance: none; color-scheme: dark;
+  }
+  .form-group select { background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6' fill='%23f4efe6'/%3E%3C/svg%3E") right 4px center no-repeat; }
+  .form-group select option { background: var(--char); color: var(--ivory); }
+  .form-group textarea { resize: vertical; }
+  .form-group input::-webkit-date-and-time-value { text-align: left; }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(244,239,230,.42); }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-note { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 18px; }
+  .form-error { margin-top: 18px; padding: 14px 16px; border: 1px solid rgba(220,120,110,.5); color: #f1c9c3; font-size: 0.92rem; }
+  .hidden-field { display: none; }
+  .quote-success { text-align: center; padding: 60px 0; }
+  .quote-success .check { width: 74px; height: 74px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; margin: 0 auto 26px; color: var(--gold); font-size: 1.6rem; }
+  .quote-success h3 { font-size: 2.2rem; margin-bottom: 12px; }
+  .quote-success p { color: var(--muted); }
+
+  /* ---------- FOOTER ---------- */
+  footer { background: var(--black); padding: 100px 0 0; border-top: 1px solid var(--line-soft); }
+  .foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr 1.4fr; gap: 56px; padding-bottom: 80px; }
+  .foot-grid p { color: var(--muted); font-size: 0.95rem; margin-top: 24px; max-width: 300px; }
+  .foot-grid h4 { margin-bottom: 22px; }
+  .foot-grid ul { list-style: none; }
+  .foot-grid li { font-size: 0.95rem; color: var(--muted); margin-bottom: 12px; }
+  .foot-grid li a:hover { color: var(--ivory); }
+  .areas { columns: 2; column-gap: 24px; }
+  .social { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; font-size: 0.85rem; color: var(--ivory); }
+  .social svg { width: 20px; height: 20px; }
+  .foot-bottom { border-top: 1px solid var(--line-soft); padding: 28px 0; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); }
+  .foot-bottom nav { display: flex; gap: 28px; }
+  .foot-bottom a:hover { color: var(--ivory); }
+
+  /* ---------- REVEAL ---------- */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
+  .reveal.visible { opacity: 1; transform: none; }
+  .svc-grid .reveal:nth-child(4n+2), .pkg-grid .reveal:nth-child(2) { transition-delay: .1s; }
+  .svc-grid .reveal:nth-child(4n+3), .pkg-grid .reveal:nth-child(3) { transition-delay: .2s; }
+  .svc-grid .reveal:nth-child(4n) { transition-delay: .3s; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1024px) {
+    .quote-grid { grid-template-columns: 1fr; gap: 80px; }
+    .svc-grid { grid-template-columns: repeat(2, 1fr); }
+    .pkg-grid { grid-template-columns: 1fr; max-width: 620px; margin: 0 auto; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .hero-area { display: none; }
+  }
+  @media (max-width: 860px) {
+    .topbar .hide-sm { display: none; }
+    .nav-toggle { display: block; }
+    .nav-links {
+      position: fixed; inset: 0; z-index: 35;
+      background: rgba(12,11,9,.98);
+      flex-direction: column; justify-content: center; gap: 34px;
+      opacity: 0; visibility: hidden; transition: opacity .4s var(--ease), visibility .4s;
+    }
+    .nav-links.open { opacity: 1; visibility: visible; }
+    .nav-links a.link { font-size: 0.95rem; }
+    .pad { padding: 100px 0; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 22px; }
+    .eyebrow { font-size: 0.68rem; letter-spacing: 0.2em; gap: 10px; }
+    .eyebrow::before, .eyebrow.center::after { width: 22px; flex-shrink: 0; }
+    .nav .wrap { height: 76px; }
+    .brand { gap: 10px; }
+    .brand .mark { height: 34px; }
+    .brand .word { height: 13px; }
+    .svc-grid, .form-row, .foot-grid { grid-template-columns: 1fr; }
+    .form-row { gap: 0; }
+    .svc { aspect-ratio: 4/3.6; }
+    .svc p { max-height: none; opacity: 1; margin-top: 12px; }
+    .form-card { padding: 40px 24px; }
+    .pkg .inner { padding: 32px 24px 28px; }
+    .pkg .shot { height: 380px; }
+    .hero .btn { width: 100%; }
+    .quote-stage { min-height: 420px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
 </head>
 <body>
 
-  <!-- HERO -->
-  <header class="hero">
+  <!-- TOP BAR -->
+  <div class="topbar">
     <div class="wrap">
-      <nav class="nav">
-        <a class="brand" href="#">
-          <span class="tag">VP</span>
-          <span class="name">NY <b>Valet</b> Pro</span>
-        </a>
-        <div class="nav-links" id="navLinks">
-          <a class="link" href="#how">How it works</a>
-          <a class="link" href="#proof">Track record</a>
-          <a class="link" href="#reviews">Clients</a>
-          <button class="btn btn-brass" onclick="document.getElementById('quote').scrollIntoView({behavior:'smooth'})">Get a quote</button>
-        </div>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
-        </button>
-      </nav>
-
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow mono">New York City <span class="dot">&middot;</span> Licensed, Bonded &amp; Insured</p>
-          <h1 class="headline rise">
-            <span><i>Keys in.</i></span>
-            <span><i>Cars out.</i></span>
-            <span><i class="accent">Nobody waits.</i></span>
-          </h1>
-          <p class="subhead fade-up">
-            Premium valet for the venues, hotels, and events where the entrance sets the tone.
-            Your guests are handled curbside to keys — fast, fully insured, and on brand.
-          </p>
-          <div class="cta-row fade-up">
-            <button class="btn btn-brass btn-lg" onclick="document.getElementById('quote').scrollIntoView({behavior:'smooth'})">Get a quote</button>
-            <a class="btn btn-ghost" href="#how">See how a night runs &rarr;</a>
-          </div>
-          <div class="proofline fade-up mono">
-            <span class="pulse"></span>
-            Average car returned in under 4 minutes
-          </div>
-        </div>
-
-        <div class="ticket-stage">
-          <div class="ticket">
-            <div class="ticket-top">
-              <span class="lbl">Valet Claim<br/>NY Valet Pro &middot; NYC</span>
-              <span class="keytag">0500</span>
-            </div>
-            <div class="ticket-no">No. 0500</div>
-            <div class="ticket-sub">The Plaza &middot; 7:42 PM</div>
-            <div class="ticket-stamp">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              Returned &middot; 3:12
-            </div>
-            <div class="ticket-foot">
-              <span>Bonded</span><span>Insured</span><span>Photo-logged</span>
-            </div>
-          </div>
-        </div>
+      <div class="group">
+        <a data-site="phone" data-href="tel" data-ph="[Phone number]" data-hide-empty>[Phone number]</a>
+        <a class="hide-sm" data-site="email" data-href="mailto" data-ph="[Email]" data-hide-empty>[Email]</a>
       </div>
-    </div>
-  </header>
-
-  <!-- MARQUEE -->
-  <div class="strip" aria-hidden="true">
-    <div class="strip-inner">
-      <span>Hotels</span><span class="sep">&middot;</span><span>Galas &amp; benefits</span><span class="sep">&middot;</span>
-      <span>Rooftop venues</span><span class="sep">&middot;</span><span>Weddings</span><span class="sep">&middot;</span>
-      <span>Restaurant groups</span><span class="sep">&middot;</span><span>Film &amp; press events</span><span class="sep">&middot;</span>
-      <span>Hotels</span><span class="sep">&middot;</span><span>Galas &amp; benefits</span><span class="sep">&middot;</span>
-      <span>Rooftop venues</span><span class="sep">&middot;</span><span>Weddings</span><span class="sep">&middot;</span>
-      <span>Restaurant groups</span><span class="sep">&middot;</span><span>Film &amp; press events</span><span class="sep">&middot;</span>
+      <div class="group hide-sm">
+        <span>Serving New York since 2022</span>
+      </div>
     </div>
   </div>
 
+  <div class="hero-wrap">
+    <!-- NAV -->
+    <nav class="nav" id="nav" aria-label="Main">
+      <div class="wrap">
+        <a class="brand" href="#top" aria-label="NY Valet Pro, home">
+          <img class="mark" src="images/logo/logo-mark.png" alt="" width="706" height="320" />
+          <img class="word" src="images/logo/logo-text.png" alt="NY Valet Pro" width="873" height="71" />
+        </a>
+        <div class="nav-links" id="navLinks">
+          <a class="link" href="#services">Services</a>
+          <a class="link" href="#packages">Packages</a>
+          <a class="link" href="#clients">Clients</a>
+          <a class="btn btn-gold btn-sm" href="#consult">Arrange a Consultation</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="top">
+      <div class="wrap">
+        <p class="eyebrow fade-up">Luxury Valet &amp; Parking &middot; New York</p>
+        <h1>
+          <span><i>Keys in.</i></span>
+          <span><i>Cars out.</i></span>
+          <span><i>Nobody waits.</i></span>
+        </h1>
+        <p class="lead fade-up">
+          Premium valet for the venues, hotels, and events where the entrance sets the tone. Your guests are handled curbside to keys — fast, fully insured, and on brand.
+        </p>
+        <div class="cta-row fade-up">
+          <a class="btn btn-gold" href="#consult">Arrange a Consultation</a>
+          <a class="text-link" href="#services">Our Services &rarr;</a>
+        </div>
+      </div>
+      <p class="hero-area fade-up">Manhattan &middot; Long Island &middot; Westchester &middot; New Jersey</p>
+      <div class="scroll-cue" aria-hidden="true"></div>
+    </header>
+  </div>
+
+  <main>
   <!-- SERVICES -->
-  <section class="services" id="services">
+  <section class="pad" id="services">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="mono">What we cover</p>
-        <h2>Every occasion, handled.</h2>
+      <div class="sec-head center reveal">
+        <p class="eyebrow center">Valet &amp; Parking Services</p>
+        <h2>Every occasion, <em>handled.</em></h2>
       </div>
-      <div class="services-grid">
-        <div class="svc-card">
-          <div class="svc-num mono">01</div>
-          <h3>Weddings</h3>
-          <p>Seamless arrivals coordinated with your planner, luxury vehicle handling, and custom ticketing — so your most important day is flawless from the curb.</p>
-        </div>
-        <div class="svc-card svc-card--featured">
-          <div class="svc-badge mono">Most Popular</div>
-          <div class="svc-num mono">02</div>
-          <h3>Private Events</h3>
-          <p>From milestone birthdays to fundraiser galas, we scale the team to the night. VIP handling, real-time tracking, multi-location support.</p>
-        </div>
-        <div class="svc-card">
-          <div class="svc-num mono">03</div>
-          <h3>Corporate</h3>
-          <p>Impress executives from the moment they arrive. Branded uniforms available. Ideal for conferences, summits, and client entertainment nights.</p>
-        </div>
-        <div class="svc-card">
-          <div class="svc-num mono">04</div>
-          <h3>Restaurant Valet</h3>
-          <p>Nightly and weekly contracts. High-volume handling with GPS key tracking. Diners notice the difference — and come back because of it.</p>
-        </div>
+      <div class="svc-grid">
+        <a class="svc reveal" href="#consult" data-type="Office Building">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=75" alt="Glass office towers" loading="lazy" />
+          <span class="frame"></span>
+          <div class="body"><span class="num">01</span><h3>Office Buildings</h3>
+            <p>Daily valet and garage attendants for corporate towers. Tenants, executives and visitors are greeted at the door.</p></div>
+        </a>
+        <a class="svc reveal" href="#consult" data-type="Restaurant">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=75" alt="Upscale restaurant dining room" loading="lazy" />
+          <span class="frame"></span>
+          <div class="body"><span class="num">02</span><h3>Restaurants</h3>
+            <p>Nightly and weekly contracts, run so smoothly that regulars come to expect it.</p></div>
+        </a>
+        <a class="svc reveal" href="#consult" data-type="Catering Hall">
+          <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=75" alt="Banquet hall with chandeliers" loading="lazy" />
+          <span class="frame"></span>
+          <div class="body"><span class="num">03</span><h3>Catering Halls</h3>
+            <p>Weddings, galas and celebrations, with hundreds of arrivals handled calmly in a single evening.</p></div>
+        </a>
+        <a class="svc reveal" href="#consult" data-type="Health Care">
+          <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=800&q=75" alt="Medical center entrance" loading="lazy" />
+          <span class="frame"></span>
+          <div class="body"><span class="num">04</span><h3>Health Care</h3>
+            <p>Patient-first valet for hospitals and medical offices, with careful drop-off assistance.</p></div>
+        </a>
+        <a class="svc reveal" href="#consult" data-type="Dealership">
+          <img src="https://images.unsplash.com/photo-1567808291548-fc3ee04dbcf0?auto=format&fit=crop&w=800&q=75" alt="Luxury car in a dark showroom" loading="lazy" />
+          <span class="frame"></span>
+          <div class="body"><span class="num">05</span><h3>Dealerships</h3>
+            <p>Service-lane valet, lot organisation and inventory moves by drivers trained on high-end vehicles.</p></div>
+        </a>
+        <a class="svc reveal" href="#consult" data-type="Country Club">
+          <img src="https://images.unsplash.com/photo-1500932334442-8761ee4810a7?auto=format&fit=crop&w=800&q=75" alt="Aerial view of a golf course" loading="lazy" />
+          <span class="frame"></span>
+          <div class="body"><span class="num">06</span><h3>Country Clubs</h3>
+            <p>Members' valet and tournament-day parking, with the discretion your club expects.</p></div>
+        </a>
+        <a class="svc reveal" href="#consult" data-type="Parking Management">
+          <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=800&q=75" alt="Aerial view of an organised parking lot" loading="lazy" />
+          <span class="frame"></span>
+          <div class="body"><span class="num">07</span><h3>Parking Management</h3>
+            <p>Lot planning, traffic flow and staffing for venues that need parking to simply work.</p></div>
+        </a>
+        <a class="svc reveal" href="#consult" data-type="Private Event">
+          <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=75" alt="Elegant event table setting" loading="lazy" />
+          <span class="frame"></span>
+          <div class="body"><span class="num">08</span><h3>Private Events</h3>
+            <p>Milestone birthdays and estate parties, with a team scaled to the night.</p></div>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
-  <section class="steps" id="how">
+  <!-- PACKAGES -->
+  <section class="packages pad" id="packages">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="mono">From curb to keys</p>
-        <h2>How a night runs.</h2>
+      <div class="sec-head center reveal">
+        <p class="eyebrow center">Service Packages</p>
+        <h2>Choose the presentation <em>at your door.</em></h2>
+        <p class="lead">Each package sets the podium, the attire and the level of service. We tailor every detail to your venue.</p>
       </div>
-      <div class="step-grid">
-        <div class="step">
-          <span class="num mono">01 / Curbside</span>
-          <h3>Guests pull up</h3>
-          <p>A uniformed attendant opens the door, hands over a numbered claim, and the car's gone in seconds. No huddle at the entrance, no awkward wait.</p>
-        </div>
-        <div class="step">
-          <span class="num mono">02 / Logged</span>
-          <h3>Parked &amp; protected</h3>
-          <p>Every vehicle is photographed, time-stamped, and parked by a licensed, insured driver. You get a live count of cars in and out all night.</p>
-        </div>
-        <div class="step">
-          <span class="num mono">03 / Recall</span>
-          <h3>One text, it's waiting</h3>
-          <p>Guests text their claim number on the way down. The car's at the curb before they reach it — most in under four minutes.</p>
-        </div>
-      </div>
+      <div class="pkg-grid" id="pkgGrid"></div>
+      <p class="pkg-note reveal">Need a straightforward daily setup for an office, restaurant or medical building?
+        Ask about our <a href="#consult" data-pkg="Standard Service">Standard Service</a>.</p>
     </div>
   </section>
 
-  <!-- STATS -->
-  <section class="stats" id="proof">
+  <!-- TESTIMONIALS -->
+  <section class="reviews pad" id="clients">
     <div class="wrap">
-      <div class="stat-grid">
-        <div class="stat">
-          <div class="big">&lt;&nbsp;4 min</div>
-          <p class="cap mono">Avg car return</p>
-        </div>
-        <div class="stat">
-          <div class="big">$2M</div>
-          <p class="cap mono">Garage coverage / site</p>
-        </div>
-        <div class="stat">
-          <div class="big">600+</div>
-          <p class="cap mono">Nights run a year</p>
-        </div>
-        <div class="stat">
-          <div class="big">Zero</div>
-          <p class="cap mono">Claims in 3 years</p>
-        </div>
+      <div class="sec-head center reveal">
+        <p class="eyebrow center">Client Testimonials</p>
+        <h2>In their <em>words.</em></h2>
       </div>
+      <!-- SAMPLE QUOTES: replace with real client quotes (with their permission), and delete data-sample from each real one.
+           Quotes marked data-sample only show when previewing locally; if none are real, the live site hides this section. -->
+      <div class="quote-stage reveal" id="quoteStage" aria-roledescription="carousel" aria-label="Client testimonials">
+        <figure class="quote-slide" aria-roledescription="slide" data-sample>
+          <blockquote>Our guests notice the arrival before anything else. It is now the one part of the evening I never have to think about.</blockquote>
+          <figcaption><span class="who">Director of Events</span><span class="where">Hotel, Manhattan</span><span class="sample-tag ph">Sample quote: replace before launch</span></figcaption>
+        </figure>
+        <figure class="quote-slide" aria-roledescription="slide" data-sample>
+          <blockquote>Two hundred cars, black tie, rain all evening, and not a single complaint. The team was immaculate.</blockquote>
+          <figcaption><span class="who">Gala Chair</span><span class="where">Charity benefit, Westchester</span><span class="sample-tag ph">Sample quote: replace before launch</span></figcaption>
+        </figure>
+        <figure class="quote-slide" aria-roledescription="slide" data-sample>
+          <blockquote>They run our door five nights a week. Our regulars know the attendants by name.</blockquote>
+          <figcaption><span class="who">Owner</span><span class="where">Restaurant group, Brooklyn</span><span class="sample-tag ph">Sample quote: replace before launch</span></figcaption>
+        </figure>
+      </div>
+      <div class="quote-dots" role="tablist" aria-label="Choose testimonial"></div>
     </div>
   </section>
 
-  <!-- REVIEWS -->
-  <section class="reviews" id="reviews">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="mono">What clients say</p>
-        <h2>Heard from the people who were there.</h2>
-      </div>
-      <div class="reviews-grid">
-        <div class="review-card">
-          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="review-quote">"NY Valet Pro made our wedding day absolutely perfect. Every guest was impressed by how smooth and professional the whole process was."</p>
-          <div class="review-author">
-            <span class="review-avatar">SR</span>
-            <div>
-              <p class="review-name">Sofia &amp; Marco Rivera</p>
-              <p class="review-role mono">Wedding &middot; The Plaza, NYC</p>
-            </div>
+  <!-- CONSULTATION -->
+  <section class="consult pad" id="consult">
+    <div class="wrap quote-grid">
+      <div class="reveal">
+        <p class="eyebrow">Arrange a Consultation</p>
+        <h2>Tell us about <em>your venue.</em></h2>
+        <p class="lead" style="margin-top:22px;">Share a few details and we'll reply within one business day with a tailored proposal and staffing plan.</p>
+        <div class="contact-list">
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            <div><span class="label">Call</span><a class="val" data-site="phone" data-href="tel" data-ph="[Phone number]" data-hide-empty=".contact-item">[Phone number]</a></div>
           </div>
-        </div>
-        <div class="review-card review-card--feature">
-          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="review-quote">"We've used NY Valet Pro for our annual corporate gala three years running. Punctual, professional, and our executives always feel like VIPs."</p>
-          <div class="review-author">
-            <span class="review-avatar">JK</span>
-            <div>
-              <p class="review-name">James Keller</p>
-              <p class="review-role mono">VP Operations &middot; Meridian Capital</p>
-            </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="4" width="20" height="16"/><path d="M2 6l10 7 10-7"/></svg>
+            <div><span class="label">Email</span><a class="val" data-site="email" data-href="mailto" data-ph="[Email]" data-hide-empty=".contact-item">[Email]</a></div>
           </div>
-        </div>
-        <div class="review-card">
-          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="review-quote">"Since we started using NY Valet Pro on weekends, reservation bookings have gone up noticeably. Diners love the experience the moment they pull up."</p>
-          <div class="review-author">
-            <span class="review-avatar">AL</span>
-            <div>
-              <p class="review-name">Anthony Lombardi</p>
-              <p class="review-role mono">Owner &middot; Cosi Restaurant Group</p>
-            </div>
-          </div>
-        </div>
-        <div class="review-card">
-          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="review-quote">"The team handled 200+ cars without a single issue. Dressed sharp, on time, cool under pressure. Will absolutely use again."</p>
-          <div class="review-author">
-            <span class="review-avatar">RC</span>
-            <div>
-              <p class="review-name">Rachel Chen</p>
-              <p class="review-role mono">Director &middot; Hope Foundation Gala</p>
-            </div>
-          </div>
-        </div>
-        <div class="review-card">
-          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="review-quote">"I hired them for my mother's 70th birthday and they exceeded every expectation. Friendly, fast, incredibly well-organized."</p>
-          <div class="review-author">
-            <span class="review-avatar">DP</span>
-            <div>
-              <p class="review-name">Diana Patel</p>
-              <p class="review-role mono">Private Event &middot; Westchester NY</p>
-            </div>
-          </div>
-        </div>
-        <div class="review-card">
-          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="review-quote">"Reliable, professional, easy to work with. NY Valet Pro is now a permanent part of our vendor list."</p>
-          <div class="review-author">
-            <span class="review-avatar">TM</span>
-            <div>
-              <p class="review-name">Tanya Monroe</p>
-              <p class="review-role mono">Lead Planner &middot; Monroe Events Co.</p>
-            </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 22s8-7 8-13a8 8 0 0 0-16 0c0 6 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>
+            <div><span class="label">Service area</span><span class="val">NYC &middot; Long Island &middot; Westchester &middot; NJ</span></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- QUOTE FORM -->
-  <section class="quote-sec" id="quote">
-    <div class="wrap">
-      <div class="quote-grid">
-        <div class="quote-info">
-          <p class="mono" style="color:#9a7322;margin-bottom:14px;">Get started</p>
-          <h2>Tell us about your <em>next night.</em></h2>
-          <p class="quote-desc">Get a per-event quote and a staffing plan within one business day.</p>
-          <div class="contact-list">
-            <div class="contact-item">
-              <span class="contact-icon">&#128222;</span>
-              <div>
-                <p class="contact-label mono">Call us</p>
-                <p class="contact-val">(212) 555-0198</p>
-              </div>
-            </div>
-            <div class="contact-item">
-              <span class="contact-icon">&#128140;</span>
-              <div>
-                <p class="contact-label mono">Email us</p>
-                <p class="contact-val">info@nyvaletpro.com</p>
-              </div>
-            </div>
-            <div class="contact-item">
-              <span class="contact-icon">&#128205;</span>
-              <div>
-                <p class="contact-label mono">Service area</p>
-                <p class="contact-val">NYC &middot; Long Island &middot; Westchester &middot; NJ</p>
-              </div>
-            </div>
+      <div class="form-card reveal">
+        <!-- Netlify Forms: submissions appear in the Netlify dashboard under Forms → "consultation" -->
+        <form id="quoteForm" name="consultation" method="POST" data-netlify="true" netlify-honeypot="company-website">
+          <input type="hidden" name="form-name" value="consultation" />
+          <p class="hidden-field"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label></p>
+          <h3>Your Details</h3>
+          <div class="form-row">
+            <div class="form-group"><label class="label" for="name">Full name</label><input type="text" id="name" name="name" autocomplete="name" required /></div>
+            <div class="form-group"><label class="label" for="org">Company or venue</label><input type="text" id="org" name="organisation" autocomplete="organization" /></div>
           </div>
-        </div>
-        <div class="quote-form-wrap">
-          <form id="quoteForm">
-            <div class="form-row form-row--2">
-              <div class="form-group">
-                <label for="firstName">First Name</label>
-                <input type="text" id="firstName" placeholder="John" required />
-              </div>
-              <div class="form-group">
-                <label for="lastName">Last Name</label>
-                <input type="text" id="lastName" placeholder="Smith" required />
-              </div>
+          <div class="form-row">
+            <div class="form-group"><label class="label" for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required /></div>
+            <div class="form-group"><label class="label" for="phone">Phone</label><input type="tel" id="phone" name="phone" autocomplete="tel" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="label" for="eventType">Service</label>
+              <select id="eventType" name="service" required>
+                <option value="" disabled selected>Select a service</option>
+                <option>Office Building</option>
+                <option>Restaurant</option>
+                <option>Catering Hall</option>
+                <option>Health Care</option>
+                <option>Dealership</option>
+                <option>Country Club</option>
+                <option>Parking Management</option>
+                <option>Private Event</option>
+                <option>Other</option>
+              </select>
             </div>
-            <div class="form-row form-row--2">
-              <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" placeholder="john@example.com" required />
-              </div>
-              <div class="form-group">
-                <label for="phone">Phone</label>
-                <input type="tel" id="phone" placeholder="(212) 555-0000" />
-              </div>
-            </div>
-            <div class="form-row form-row--2">
-              <div class="form-group">
-                <label for="eventType">Event Type</label>
-                <select id="eventType" required>
-                  <option value="" disabled selected>Select service</option>
-                  <option>Wedding</option>
-                  <option>Private Event</option>
-                  <option>Corporate</option>
-                  <option>Restaurant Valet</option>
-                  <option>Other</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="eventDate">Event Date</label>
-                <input type="date" id="eventDate" required />
-              </div>
-            </div>
-            <div class="form-row form-row--2">
-              <div class="form-group">
-                <label for="guests">Expected Guests</label>
-                <select id="guests">
-                  <option value="" disabled selected>Guest count</option>
-                  <option>Under 50</option>
-                  <option>50 – 100</option>
-                  <option>100 – 200</option>
-                  <option>200 – 500</option>
-                  <option>500+</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="location">Venue / Location</label>
-                <input type="text" id="location" placeholder="Venue name or address" />
-              </div>
+            <div class="form-group"><label class="label" for="eventDate">Date or start date</label><input type="date" id="eventDate" name="date" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="label" for="guests">Expected guests</label>
+              <select id="guests" name="guests">
+                <option value="" disabled selected>Guest count</option>
+                <option>Under 50</option>
+                <option>50 – 100</option>
+                <option>100 – 200</option>
+                <option>200 – 500</option>
+                <option>500+</option>
+                <option>Ongoing / daily</option>
+              </select>
             </div>
             <div class="form-group">
-              <label for="message">Additional Details</label>
-              <textarea id="message" rows="4" placeholder="Special requirements, questions, or anything else..."></textarea>
+              <label class="label" for="package">Package</label>
+              <select id="package" name="package">
+                <option value="" disabled selected>Choose a package</option>
+                <option>Essential</option>
+                <option>Classic</option>
+                <option>Premium</option>
+                <option>Standard Service</option>
+                <option>Not sure yet</option>
+              </select>
             </div>
-            <button type="submit" class="btn btn-brass btn-lg btn-full">Send Quote Request</button>
-            <p class="form-note mono">We respond within one business day &middot; No obligation</p>
-          </form>
-          <div class="quote-success" id="quoteSuccess" style="display:none;">
-            <div class="success-check">&#10003;</div>
-            <h3>Request received.</h3>
-            <p>We'll be in touch within one business day with your custom quote.</p>
           </div>
+          <div class="form-group"><label class="label" for="location">Venue address</label><input type="text" id="location" name="venue-address" autocomplete="street-address" /></div>
+          <div class="form-group">
+            <label class="label" for="message">Anything we should know?</label>
+            <textarea id="message" name="message" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold btn-full" id="submitBtn">Request Consultation</button>
+          <p class="form-note">We reply within one business day. No obligation.</p>
+          <div class="form-error" id="formError" role="alert" hidden></div>
+        </form>
+        <div class="quote-success" id="quoteSuccess" hidden tabindex="-1">
+          <div class="check" aria-hidden="true">&#10003;</div>
+          <h3>Thank you.</h3>
+          <p>We'll be in touch within one business day.</p>
         </div>
       </div>
     </div>
   </section>
+  </main>
 
   <!-- FOOTER -->
   <footer>
     <div class="wrap">
-      <div class="foot-row">
-        <a class="brand" href="#">
-          <span class="tag">VP</span>
-          <span class="name">NY <b>Valet</b> Pro</span>
-        </a>
-        <p class="mono foot-note">Serving Manhattan, Brooklyn &amp; the tri-state &middot; Est. 2013</p>
-        <p class="mono foot-note">&copy; 2026 NY Valet Pro</p>
+      <div class="foot-grid">
+        <div>
+          <a class="brand-full" href="#top" aria-label="NY Valet Pro, back to top">
+            <img src="images/logo/logo-full.png" alt="NY Valet Pro" width="881" height="436" loading="lazy" />
+          </a>
+          <p>Discreet valet and parking for New York's hotels, venues, clubs and private events.</p>
+          <a class="social" data-link="instagram" data-href="url" data-hide-empty aria-label="NY Valet Pro on Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+            <span data-site="instagramHandle" data-ph="[Instagram]" data-hide-empty>[Instagram]</span>
+          </a>
+        </div>
+        <div>
+          <h4 class="label">Explore</h4>
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#clients">Clients</a></li>
+            <li><a href="#consult">Arrange a Consultation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="label">Areas We Serve</h4>
+          <ul class="areas">
+            <li>Manhattan</li><li>Brooklyn</li><li>Queens</li><li>The Bronx</li>
+            <li>Staten Island</li><li>Long Island</li><li>Westchester</li><li>New Jersey</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="label">Contact</h4>
+          <ul>
+            <li><a data-site="phone" data-href="tel" data-ph="[Phone number]" data-hide-empty="li">[Phone number]</a></li>
+            <li><a data-site="email" data-href="mailto" data-ph="[Email]" data-hide-empty="li">[Email]</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>&copy; <span id="year">2026</span> NY Valet Pro. All rights reserved.</span>
+        <nav aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="#top">Back to top &uarr;</a></nav>
       </div>
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="site.js"></script>
+  <script>
+    // Contact details come from site.js (SITE settings)
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---------- Live site: hide anything that isn't real yet ----------
+    const sampleQuotes = document.querySelectorAll('.quote-slide[data-sample]').length;
+    if (!IS_LOCAL) {
+      document.querySelectorAll('.quote-slide[data-sample]').forEach(el => el.remove());
+      // No real quotes: drop the testimonials section and its "Clients" links
+      if (!document.querySelector('.quote-slide')) {
+        document.getElementById('clients').remove();
+        document.querySelectorAll('a[href="#clients"]').forEach(a => (a.closest('li') || a).remove());
+      }
+    } else {
+      // Local preview: a reminder of what's still missing
+      const missing = new Set([...document.querySelectorAll('[data-site].ph')].map(el => el.dataset.site)).size;
+      const todo = [
+        missing && `${missing} detail${missing === 1 ? '' : 's'} to fill in (SITE settings in site.js)`,
+        sampleQuotes && `${sampleQuotes} sample quote${sampleQuotes === 1 ? '' : 's'} to replace`,
+      ].filter(Boolean);
+      if (todo.length) {
+        const note = document.createElement('div');
+        note.className = 'dev-note';
+        note.innerHTML = `<button aria-label="Dismiss">&times;</button><b>Before launch:</b> ${todo.join(', ')}. Dashed boxes mark each one. On the live site, anything unfilled is hidden.`;
+        note.querySelector('button').onclick = () => note.remove();
+        document.body.appendChild(note);
+      }
+    }
+
+    // ---------- Structured data for search (built from SITE, so only real details are included) ----------
+    const ld = {
+      '@context': 'https://schema.org',
+      '@type': 'LocalBusiness',
+      name: 'NY Valet Pro',
+      url: 'https://nyvaletpro.com/',
+      image: 'https://nyvaletpro.com/images/og-image.jpg',
+      description: document.querySelector('meta[name="description"]').content,
+      foundingDate: '2022',
+      areaServed: [...document.querySelectorAll('.areas li')].map(li => li.textContent),
+    };
+    if (SITE.phone) ld.telephone = SITE.phone;
+    if (SITE.email) ld.email = SITE.email;
+    if (SITE.instagram) ld.sameAs = [SITE.instagram];
+    const ldScript = document.createElement('script');
+    ldScript.type = 'application/ld+json';
+    ldScript.textContent = JSON.stringify(ld);
+    document.head.appendChild(ldScript);
+
+    // Sticky nav: locks to the top exactly when it reaches it (top bar height), so it doesn't jump
+    const nav = document.getElementById('nav');
+    const topbar = document.querySelector('.topbar');
+    const onScroll = () => {
+      const past = window.scrollY >= topbar.offsetHeight;
+      nav.classList.toggle('fixed', past);
+      nav.classList.toggle('solid', past);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+
+    // Mobile nav
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    const setMenu = open => {
+      links.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); toggle.focus(); } });
+    matchMedia('(min-width: 861px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+    // Service tiles preselect the service in the form
+    const serviceSelect = document.getElementById('eventType');
+    document.querySelectorAll('.svc[data-type]').forEach(tile => tile.addEventListener('click', () => {
+      serviceSelect.value = tile.dataset.type;
+    }));
+
+    // ---------- Packages ----------
+    const packages = [
+      {
+        name: 'Essential', tag: '',
+        blurb: 'Polished, branded valet for private parties, restaurants and smaller venues.',
+        podium: 'Branded valet signage cones to guide guests to the drop-off',
+        attire: 'Black NY Valet Pro polos with red and white trim',
+        includes: 'Licensed, uniformed attendants, photo-logged vehicles, text-to-recall',
+        ideal: 'Private parties, restaurants, dealerships, catering halls',
+        image: 'images/polo.webp', alt: 'Attendant in a black NY Valet Pro polo shirt',
+        setup: 'images/setup-essential.webp', setupAlt: 'Three black NY Valet Pro signage cones reading Valet, Valet Parking and Valet Here',
+      },
+      {
+        name: 'Classic', tag: 'Most requested',
+        blurb: 'Refined, branded and supervised. Our most requested package for corporate events and weddings.',
+        podium: 'Black branded key podium, with valet signage cones',
+        attire: 'Red NY Valet Pro vests over white dress shirts',
+        includes: 'Everything in Essential, plus a secure key podium and an on-site supervisor',
+        ideal: 'Corporate events, weddings, country club events',
+        image: 'images/vest.webp', alt: 'Attendant in a red NY Valet Pro vest over a white dress shirt',
+        setup: 'images/setup-classic.webp', setupAlt: 'Black NY Valet Pro key podium on wheels',
+      },
+      {
+        name: 'Premium', tag: '',
+        blurb: 'The full red-carpet arrival for galas, hotels and flagship events.',
+        podium: 'Full branded station: canopy, lit marble-finish desk, gold stanchions with red rope, entrance mat and signage',
+        attire: 'Black suits, white shirts and black ties',
+        includes: 'Everything in Classic, plus a welcome greeter, umbrella escorts and a dedicated account manager',
+        ideal: 'Galas, hotels, residences, long-term contracts',
+        image: 'images/suite.webp', alt: 'Attendant in a black suit, white shirt and black tie',
+        setup: 'images/setup-premium.webp', setupAlt: 'Full NY Valet Pro station with branded canopy, lit desk, gold stanchions with red rope, entrance mat and signage',
+      },
+    ];
+
+    const grid = document.getElementById('pkgGrid');
+    const pkgSelect = document.getElementById('package');
+    grid.innerHTML = packages.map(p => `
+      <article class="pkg reveal${p.tag ? ' featured' : ''}" data-name="${p.name}">
+        ${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
+        <figure class="shot"><img src="${p.image}" alt="${p.alt}" loading="lazy" /></figure>
+        <div class="inner">
+          <h3>${p.name}</h3>
+          <p class="blurb">${p.blurb}</p>
+          <figure class="setup"><img src="${p.setup}" alt="${p.setupAlt}" width="1200" height="800" loading="lazy" /><figcaption class="label">The setup</figcaption></figure>
+          <dl>
+            <div><dt class="label">Podium</dt><dd>${p.podium}</dd></div>
+            <div><dt class="label">Attire</dt><dd>${p.attire}</dd></div>
+            <div><dt class="label">Includes</dt><dd>${p.includes}</dd></div>
+            <div><dt class="label">Ideal for</dt><dd>${p.ideal}</dd></div>
+          </dl>
+          <button type="button" class="btn btn-outline">Discuss ${p.name}</button>
+        </div>
+      </article>`).join('');
+
+    const cards = [...grid.children];
+    const markSelected = name => cards.forEach(c => {
+      const on = c.dataset.name === name;
+      c.classList.toggle('selected', on);
+      c.querySelector('.btn').textContent = on ? `${c.dataset.name} selected ✓` : `Discuss ${c.dataset.name}`;
+    });
+    const choosePackage = name => {
+      pkgSelect.value = name;
+      markSelected(name);
+      document.getElementById('consult').scrollIntoView({ behavior: 'smooth' });
+    };
+    cards.forEach(card => card.querySelector('.btn').addEventListener('click', () => choosePackage(card.dataset.name)));
+    document.querySelectorAll('[data-pkg]').forEach(a => a.addEventListener('click', () => { pkgSelect.value = a.dataset.pkg; markSelected(''); }));
+    pkgSelect.addEventListener('change', () => markSelected(pkgSelect.value));
+
+    // ---------- Testimonials (rotating) ----------
+    const slides = [...document.querySelectorAll('.quote-slide')];
+    if (slides.length) {
+      const dotsWrap = document.querySelector('.quote-dots');
+      const dots = slides.map((_, n) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-label', `Testimonial ${n + 1}`);
+        dotsWrap.appendChild(b);
+        return b;
+      });
+      if (slides.length < 2) dotsWrap.remove();
+      let current = 0, timer;
+      const show = i => {
+        current = (i + slides.length) % slides.length;
+        slides.forEach((s, n) => { s.classList.toggle('active', n === current); s.setAttribute('aria-hidden', String(n !== current)); });
+        dots.forEach((d, n) => d.setAttribute('aria-selected', String(n === current)));
+      };
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const stop = () => clearInterval(timer);
+      const start = () => { stop(); if (!reduceMotion && slides.length > 1) timer = setInterval(() => show(current + 1), 8000); };
+      dots.forEach((d, n) => d.addEventListener('click', () => { show(n); start(); }));
+      const stage = document.getElementById('quoteStage');
+      stage.addEventListener('mouseenter', stop);
+      stage.addEventListener('mouseleave', start);
+      show(0); start();
+    }
+
+    // ---------- Consultation form (Netlify Forms) ----------
+    const form = document.getElementById('quoteForm');
+    const errorBox = document.getElementById('formError');
+    const submitBtn = document.getElementById('submitBtn');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      errorBox.hidden = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+      try {
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString(),
+        });
+        if (!res.ok) throw new Error('Status ' + res.status);
+        form.hidden = true;
+        const s = document.getElementById('quoteSuccess');
+        s.hidden = false;
+        s.focus();
+      } catch (err) {
+        const contact = [SITE.phone && `call ${SITE.phone}`, SITE.email && `email ${SITE.email}`].filter(Boolean).join(' or ');
+        errorBox.textContent = `Sorry, your request couldn't be sent. Please try again${contact ? `, or ${contact}` : ''}.`;
+        errorBox.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Request Consultation';
+      }
+    });
+
+    // Scroll reveal
+    const obs = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
 </body>
 </html>
