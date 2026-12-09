@@ -35,7 +35,7 @@
     --gold-light: #e2c98f;
     --gold-deep: #76592a;
     --ivory: #f4efe6;
-    --champagne: #f7e7ce;
+    --champagne: #ead7b7;
     --ink: #17150f;
     --muted: rgba(244, 239, 230, 0.76);
     --label: rgba(244, 239, 230, 0.82);
@@ -251,19 +251,15 @@
 
   /* ---------- TESTIMONIALS ---------- */
   .reviews { background: var(--black); }
-  .quote-stage { position: relative; max-width: 960px; margin: 0 auto; text-align: center; min-height: 330px; }
+  .quote-stage { position: relative; max-width: 960px; margin: 0 auto; text-align: center; min-height: 240px; }
   .quote-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .9s var(--ease), visibility .9s; }
   .quote-slide.active { position: relative; opacity: 1; visibility: visible; }
   .quote-slide blockquote { font-family: var(--f-display); font-style: italic; font-size: clamp(1.8rem, 3.4vw, 2.9rem); line-height: 1.3; color: var(--ivory); }
   .quote-slide blockquote::before { content: "\201C"; display: block; font-style: normal; font-size: 5rem; line-height: .7; color: var(--gold); margin-bottom: 18px; }
-  .quote-slide figcaption { margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .quote-slide figcaption .who { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
-  .quote-slide figcaption .where { font-size: 0.95rem; color: var(--muted); }
   .quote-dots { display: flex; justify-content: center; gap: 14px; margin-top: 54px; }
   .quote-dots button { width: 38px; height: 22px; background: none; border: 0; cursor: pointer; position: relative; }
   .quote-dots button::after { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: var(--line-soft); transition: background .4s; }
   .quote-dots button[aria-selected="true"]::after { background: var(--gold); }
-  .sample-tag { display: inline-block; margin-top: 14px; font-size: 0.7rem; padding: 4px 8px; }
 
   /* ---------- CONSULTATION ---------- */
   .consult { background: var(--char); border-top: 1px solid var(--line-soft); }
@@ -358,7 +354,7 @@
     .pkg .inner { padding: 32px 24px 28px; }
     .pkg .shot { height: 380px; }
     .hero .btn { width: 100%; }
-    .quote-stage { min-height: 420px; }
+    .quote-stage { min-height: 250px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -508,15 +504,12 @@
       <div class="quote-stage reveal" id="quoteStage" aria-roledescription="carousel" aria-label="Client testimonials">
         <figure class="quote-slide" aria-roledescription="slide" data-sample>
           <blockquote>Our guests notice the arrival before anything else. It is now the one part of the evening I never have to think about.</blockquote>
-          <figcaption><span class="who">Director of Events</span><span class="where">Hotel, Manhattan</span><span class="sample-tag ph">Sample quote: replace before launch</span></figcaption>
         </figure>
         <figure class="quote-slide" aria-roledescription="slide" data-sample>
           <blockquote>Two hundred cars, black tie, rain all evening, and not a single complaint. The team was immaculate.</blockquote>
-          <figcaption><span class="who">Gala Chair</span><span class="where">Charity benefit, Westchester</span><span class="sample-tag ph">Sample quote: replace before launch</span></figcaption>
         </figure>
         <figure class="quote-slide" aria-roledescription="slide" data-sample>
           <blockquote>They run our door five nights a week. Our regulars know the attendants by name.</blockquote>
-          <figcaption><span class="who">Owner</span><span class="where">Restaurant group, Brooklyn</span><span class="sample-tag ph">Sample quote: replace before launch</span></figcaption>
         </figure>
       </div>
       <div class="quote-dots" role="tablist" aria-label="Choose testimonial"></div>
