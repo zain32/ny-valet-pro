@@ -83,13 +83,6 @@
 
   /* Placeholder marker for details that still need real information (see SITE settings at the bottom) */
   .ph { outline: 1px dashed rgba(226, 201, 143, .8); outline-offset: 3px; background: rgba(198,164,103,.12); color: var(--gold-light) !important; }
-  .dev-note {
-    position: fixed; left: 16px; bottom: 16px; z-index: 60; max-width: 320px;
-    background: #1d1a14; color: var(--gold-light); border: 1px dashed var(--gold);
-    font-size: 0.78rem; line-height: 1.5; padding: 12px 16px;
-  }
-  .dev-note b { color: var(--ivory); }
-  .dev-note button { background: none; border: 0; color: var(--muted); cursor: pointer; float: right; margin-left: 10px; font-size: 1rem; line-height: 1; }
 
   /* ---------- BUTTONS ---------- */
   .btn {
@@ -668,28 +661,12 @@
     document.getElementById('year').textContent = new Date().getFullYear();
 
     // ---------- Live site: hide anything that isn't real yet ----------
-    const sampleQuotes = document.querySelectorAll('.quote-slide[data-sample]').length;
     if (!IS_LOCAL) {
       document.querySelectorAll('.quote-slide[data-sample]').forEach(el => el.remove());
       // No real quotes: drop the testimonials section and its "Clients" links
       if (!document.querySelector('.quote-slide')) {
         document.getElementById('clients').remove();
         document.querySelectorAll('a[href="#clients"]').forEach(a => (a.closest('li') || a).remove());
-      }
-    } else {
-      // Local preview: a reminder of what's still missing
-      const missing = new Set([...document.querySelectorAll('[data-site].ph')].map(el => el.dataset.site)).size;
-      const todo = [
-        missing && `${missing} detail${missing === 1 ? '' : 's'} to fill in (SITE settings in site.js)`,
-        sampleQuotes && `${sampleQuotes} sample quote${sampleQuotes === 1 ? '' : 's'} to replace`,
-        !SITE.web3formsKey && 'Web3Forms access key to add (the form can\'t send without it)',
-      ].filter(Boolean);
-      if (todo.length) {
-        const note = document.createElement('div');
-        note.className = 'dev-note';
-        note.innerHTML = `<button aria-label="Dismiss">&times;</button><b>Before launch:</b> ${todo.join(', ')}. Dashed boxes mark each one. On the live site, anything unfilled is hidden.`;
-        note.querySelector('button').onclick = () => note.remove();
-        document.body.appendChild(note);
       }
     }
 
