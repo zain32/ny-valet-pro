@@ -540,10 +540,12 @@
       </div>
 
       <div class="form-card reveal">
-        <!-- Netlify Forms: submissions appear in the Netlify dashboard under Forms → "consultation" -->
-        <form id="quoteForm" name="consultation" method="POST" data-netlify="true" netlify-honeypot="company-website">
-          <input type="hidden" name="form-name" value="consultation" />
-          <p class="hidden-field"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label></p>
+        <!-- Web3Forms: each submission is emailed to the address the access key (site.js) was created with -->
+        <form id="quoteForm" name="consultation" method="POST" action="https://api.web3forms.com/submit">
+          <input type="hidden" name="access_key" id="formKey" />
+          <input type="hidden" name="subject" value="New consultation request: NY Valet Pro website" />
+          <input type="hidden" name="from_name" value="NY Valet Pro website" />
+          <p class="hidden-field"><label>Leave this unchecked <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label></p>
           <h3>Your Details</h3>
           <div class="form-row">
             <div class="form-group"><label class="label" for="name">Full name</label><input type="text" id="name" name="name" autocomplete="name" required /></div>
@@ -680,6 +682,7 @@
       const todo = [
         missing && `${missing} detail${missing === 1 ? '' : 's'} to fill in (SITE settings in site.js)`,
         sampleQuotes && `${sampleQuotes} sample quote${sampleQuotes === 1 ? '' : 's'} to replace`,
+        !SITE.web3formsKey && 'Web3Forms access key to add (the form can\'t send without it)',
       ].filter(Boolean);
       if (todo.length) {
         const note = document.createElement('div');
@@ -838,8 +841,9 @@
       show(0); start();
     }
 
-    // ---------- Consultation form (Netlify Forms) ----------
+    // ---------- Consultation form (Web3Forms, key in site.js) ----------
     const form = document.getElementById('quoteForm');
+    document.getElementById('formKey').value = SITE.web3formsKey;
     const errorBox = document.getElementById('formError');
     const submitBtn = document.getElementById('submitBtn');
     form.addEventListener('submit', async e => {
@@ -848,12 +852,14 @@
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending…';
       try {
-        const res = await fetch('/', {
+        if (!SITE.web3formsKey) throw new Error('No Web3Forms access key in site.js');
+        const res = await fetch(form.action, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(new FormData(form)).toString(),
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form),
         });
-        if (!res.ok) throw new Error('Status ' + res.status);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) throw new Error(data.message || 'Status ' + res.status);
         form.hidden = true;
         const s = document.getElementById('quoteSuccess');
         s.hidden = false;
