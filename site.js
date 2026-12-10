@@ -10,7 +10,7 @@ const SITE = {
   email: 'nyvaletpro@gmail.com',
   instagram: 'https://www.instagram.com/nyvaletpro/',
   instagramHandle: '@nyvaletpro',
-  web3formsKey: '',     // from web3forms.com: enter nyvaletpro@gmail.com, paste the access key it emails you
+  web3formsKey: 'c0e2c2c2-1af5-4093-98b6-c0f0e62d1cb3', // Web3Forms access key (public by design); requests go to nyvaletpro@gmail.com
 };
 
 /* ---------- Nothing below needs editing ---------- */
